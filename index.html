@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10251b">
+<meta name="description" content="Athlete Performance System — pencatatan program, latihan, evaluasi, dan perkembangan atlet.">
+<meta name="application-name" content="Athlete Performance System">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Athlete Performance System</title>
+<style>
+:root{--green:#10251b;--green2:#1b3b2b;--lime:#83b98a;--gold:#d6b65b;--black:#101411;--red:#b92d35;--white:#fff;--bg:#eef2ed;--muted:#69766d;--line:#dce4dc}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#17231a}
+header{background:linear-gradient(120deg,#10251b,#1b3b2b);color:white;padding:20px 18px 16px;border-bottom:4px solid var(--gold)}
+.brand{font-size:11px;letter-spacing:2px;color:#c9d9cb;font-weight:bold}.brandtitle{font-size:23px;font-weight:900;letter-spacing:.5px;margin:8px 0 4px}.brandtitle span{color:var(--gold)}.org{font-size:11px;line-height:1.8;color:#e3eadf;letter-spacing:.7px}
+.wrap{max-width:1100px;margin:auto;padding:14px}.profilebar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:4px 0 14px}.profilebar small{color:var(--muted)}
+nav{display:flex;gap:7px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:thin}
+nav button{white-space:nowrap;border:1px solid #cbd8cd;background:white;color:var(--green);padding:10px 13px;border-radius:10px;font-weight:bold;font-size:12px}
+nav button.active{background:var(--green);color:white;border-color:var(--green)}
+.page{display:none}.page.active{display:block}
+h2{font-size:20px;margin:8px 0 5px;color:var(--green)}h3{font-size:15px;margin:0 0 12px;color:var(--green)}p.sub{margin:0 0 15px;color:var(--muted);font-size:13px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px #14251a08}
+.metric{background:var(--green);color:white;border-radius:13px;padding:14px;min-height:92px}.metric small{color:#c6d7c8;font-size:11px}.metric strong{display:block;font-size:24px;margin-top:8px;color:var(--gold)}
+label{display:block;font-size:12px;font-weight:bold;color:#34483a;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd8cd;border-radius:9px;background:#fbfdfb;font:14px Arial;color:#18241b}
+textarea{min-height:76px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button.primary,.btn{background:var(--green);color:white;border:0;border-radius:9px;padding:11px 14px;font-weight:bold;cursor:pointer}
+button.gold{background:var(--gold);color:#1a241b;border:0;border-radius:9px;padding:11px 14px;font-weight:bold}
+button.danger{background:var(--red);color:white;border:0;border-radius:9px;padding:10px 12px;font-weight:bold}
+button.soft{background:#e7efe7;color:var(--green);border:1px solid #cbd8cd;border-radius:9px;padding:10px 12px;font-weight:bold}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--green);background:#f0f5f0}
+.pill{display:inline-block;background:#e7efe7;color:var(--green);border-radius:20px;padding:4px 8px;font-size:10px;font-weight:bold}
+.bar{height:9px;background:#e7eee7;border-radius:20px;overflow:hidden;margin:7px 0 12px}.bar span{display:block;height:100%;background:var(--lime);border-radius:20px}
+.exercise{border-left:4px solid var(--gold);padding:9px 11px;background:#f7faf7;border-radius:0 9px 9px 0;margin:8px 0;font-size:13px;line-height:1.5}
+.note{background:#fff8e5;border:1px solid #ead99f;border-radius:10px;padding:12px;font-size:12px;line-height:1.5;color:#51451e}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:22px 10px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding:22px}.brandtitle{font-size:29px}}
+@media(max-width:420px){.row{grid-template-columns:1fr}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">ATHLETE DEVELOPMENT & MONITORING</div>
+ <div class="brandtitle">ATHLETE <span>PERFORMANCE</span> SYSTEM</div>
+ <div class="org">IPSI KOTA TANGERANG<br>IPSI BANTEN<br><b style="color:#d6b65b">PERSINAS ASAD BANTEN</b></div>
+</header>
+<div class="wrap">
+ <div class="profilebar"><div><b id="welcome">Dashboard Atlet</b><br><small>Persiapan tanding pencak silat • Kelas E</small></div><span class="pill">SEASON 2027</span></div>
+ <nav id="nav">
+  <button class="active" data-page="dashboard">Dashboard</button><button data-page="biodata">Biodata</button><button data-page="program">Program</button><button data-page="praktik">Praktik latihan</button><button data-page="catatan">Catatan latihan</button><button data-page="evaluasi">Evaluasi</button><button data-page="statistik">Statistik</button><button data-page="perkembangan">Perkembangan</button><button data-page="target">Target & prestasi</button><button data-page="data">Backup data</button>
+ </nav>
+
+ <section class="page active" id="dashboard">
+  <h2>Dashboard utama</h2><p class="sub">Pantau kondisi, konsistensi, dan perkembangan latihan dalam satu tempat.</p>
+  <div class="grid">
+   <div class="metric"><small>BERAT BADAN TERAKHIR</small><strong id="dashWeight">-</strong></div>
+   <div class="metric"><small>SESI LATIHAN TERCATAT</small><strong id="dashSessions">0</strong></div>
+   <div class="metric"><small>RATA-RATA RPE</small><strong id="dashRpe">-</strong></div>
+   <div class="metric"><small>CATATAN EVALUASI</small><strong id="dashEval">0</strong></div>
+  </div>
+  <div class="card"><h3>Profil atlet</h3><div id="dashBio">Lengkapi biodata atlet untuk menampilkan profil di sini.</div></div>
+  <div class="card"><h3>Target program</h3><p>Event: <b>21–24 Januari 2027</b></p><p>Kategori: <b>Tanding • Kelas E</b></p><p>Fokus: daya tahan, kekuatan, kelincahan, teknik, pemulihan, dan kesiapan bertanding.</p><div class="bar"><span id="progressBar" style="width:0%"></span></div><small id="progressText">0 sesi latihan tercatat</small></div>
+  <div class="note"><b>Pengingat keselamatan:</b> tingkatkan beban secara bertahap. Hentikan latihan bila muncul nyeri, pusing, sesak tidak biasa, atau kelelahan berlebihan. Hindari dehidrasi dan pemotongan berat badan ekstrem. Penentuan kelas tanding dibicarakan bersama pelatih.</div>
+ </section>
+
+ <section class="page" id="biodata">
+  <h2>Form biodata atlet</h2><p class="sub">Isi dan simpan profil. Kolom yang sudah diketahui dapat disesuaikan kembali.</p>
+  <div class="card"><h3>A. Identitas pribadi</h3>
+   <div class="row"><div><label>Nama lengkap</label><input id="nama" placeholder="Nama lengkap atlet"></div><div><label>Nama panggilan</label><input id="panggilan" placeholder="Nama panggilan"></div></div>
+   <div class="row"><div><label>Tempat lahir</label><input id="tempatLahir" placeholder="Tempat lahir"></div><div><label>Tanggal lahir</label><input id="tanggalLahir" type="date"></div></div>
+   <div class="row"><div><label>Jenis kelamin</label><select id="gender"><option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option><option>Tidak ingin menyebutkan</option></select></div><div><label>Domisili (kota/kabupaten)</label><input id="domisili" placeholder="Contoh: Tangerang"></div></div>
+   <div class="row"><div><label>Nomor HP</label><input id="telepon" inputmode="tel" placeholder="Nomor yang bisa dihubungi"></div><div><label>Email (opsional)</label><input id="email" type="email" placeholder="Email"></div></div>
+   <label>Alamat (opsional)</label><textarea id="alamat" placeholder="Alamat tempat tinggal"></textarea>
+  </div>
+  <div class="card"><h3>B. Data atlet dan organisasi</h3>
+   <div class="row"><div><label>Cabang olahraga</label><input id="cabor" value="Pencak Silat"></div><div><label>Kategori</label><select id="kategori"><option>Tanding</option><option>Seni</option><option>Tanding dan seni</option></select></div></div>
+   <div class="row"><div><label>Kelas tanding</label><input id="kelas" value="Kelas E"></div><div><label>Kontingen / perguruan</label><input id="perguruan" value="PERSINAS ASAD"></div></div>
+   <div class="row"><div><label>Cabang / wilayah</label><input id="wilayah" value="Tangerang / Banten"></div><div><label>Nama pelatih</label><input id="pelatih" placeholder="Nama pelatih"></div></div>
+   <div class="row"><div><label>Pengalaman bertanding</label><select id="pengalaman"><option>Pemula</option><option>Berpengalaman</option><option selected>Berpengalaman tingkat tinggi</option></select></div><div><label>Target pertandingan</label><input id="event" value="21–24 Januari 2027"></div></div>
+  </div>
+  <div class="card"><h3>C. Data fisik awal</h3>
+   <div class="row"><div><label>Tinggi badan (cm)</label><input id="tinggi" type="number" step="0.1" placeholder="cm"></div><div><label>Berat badan (kg)</label><input id="berat" type="number" step="0.1" placeholder="kg"></div></div>
+   <div class="row"><div><label>Lingkar pinggang (cm, opsional)</label><input id="pinggang" type="number" step="0.1"></div><div><label>Tanggal pengukuran</label><input id="ukurTanggal" type="date"></div></div>
+   <label>Riwayat cedera / keluhan yang perlu diketahui pelatih</label><textarea id="cedera" placeholder="Isi jika ada. Tidak perlu menuliskan informasi yang tidak ingin disimpan."></textarea>
+   <label>Catatan kondisi fisik saat ini</label><textarea id="kondisi" placeholder="Contoh: daya tahan sedang menurun, tidak ada keluhan..."></textarea>
+  </div>
+  <div class="card"><h3>D. Target dan catatan pribadi</h3>
+   <label>Target fisik</label><textarea id="targetFisik" placeholder="Contoh: meningkatkan daya tahan dan kekuatan fungsional"></textarea>
+   <label>Target teknik</label><textarea id="targetTeknik" placeholder="Contoh: memperbaiki akurasi, timing, pertahanan, dan pengambilan keputusan"></textarea>
+   <label>Catatan tambahan</label><textarea id="catatanBio"></textarea>
+   <div class="actions"><button class="primary" onclick="saveBio()">Simpan biodata</button><button class="soft" onclick="loadBio()">Muat data tersimpan</button></div>
+  </div>
+ </section>
+
+ <section class="page" id="program">
+  <h2>Program latihan</h2><p class="sub">Rencana periodisasi persiapan sampai 20 Januari 2027. Selasa adalah sesi utama; Sabtu atau Minggu sesi tambahan sesuai pemulihan.</p>
+  <div class="card"><h3>Periodisasi program</h3>
+   <table><tr><th>Periode</th><th>Fokus</th><th>Catatan</th></tr>
+    <tr><td>1–13 Des</td><td>Adaptasi dan fondasi</td><td>Ringan–sedang, teknik gerak dan kebugaran dasar.</td></tr>
+    <tr><td>14–27 Des</td><td>Kekuatan dan daya tahan</td><td>Progresi bertahap, jaga kualitas gerakan.</td></tr>
+    <tr><td>28 Des–10 Jan</td><td>Persiapan spesifik tanding</td><td>Teknik dan simulasi hanya dengan pelatih.</td></tr>
+    <tr><td>11–17 Jan</td><td>Tapering</td><td>Kurangi volume, pertahankan gerak ringan.</td></tr>
+    <tr><td>18–20 Jan</td><td>Persiapan akhir</td><td>Pemulihan, perlengkapan, tidur, dan kesiapan mental.</td></tr>
+   </table>
+  </div>
+  <div class="card"><h3>Template sesi Selasa — sesi utama</h3>
+   <table><tr><th>Bagian</th><th>Durasi / dosis</th></tr><tr><td>Pemanasan dinamis</td><td>10 menit</td></tr><tr><td>Jalan cepat / jogging ringan</td><td>10–15 menit sesuai kemampuan</td></tr><tr><td>Squat dan reverse lunge</td><td>2–3 set, gerakan terkontrol</td></tr><tr><td>Penguatan inti</td><td>Plank / bird dog 2–3 set</td></tr><tr><td>Koordinasi dan shadow movement</td><td>3 ronde ringan, istirahat cukup</td></tr><tr><td>Teknik bersama pelatih</td><td>10–20 menit</td></tr><tr><td>Pendinginan</td><td>5 menit</td></tr></table>
+  </div>
+  <div class="card"><h3>Template sesi akhir pekan — pendukung</h3>
+   <table><tr><th>Bagian</th><th>Durasi / dosis</th></tr><tr><td>Pemanasan</td><td>10 menit</td></tr><tr><td>Jalan cepat / jogging nyaman</td><td>10–20 menit</td></tr><tr><td>Push-up sesuai kemampuan</td><td>2–3 set, sisakan tenaga</td></tr><tr><td>Glute bridge dan calf raise</td><td>2–3 set</td></tr><tr><td>Mobilitas dan keseimbangan</td><td>10 menit</td></tr><tr><td>Teknik ringan</td><td>5–10 menit bila pulih</td></tr></table>
+  </div>
+  <div class="note">Jangan menumpuk sesi jika satu latihan terlewat. Bila hanya bisa sekali, prioritaskan Selasa. Program ini adalah kerangka umum; pelatih perlu menyesuaikan volume, intensitas, dan latihan tanding berdasarkan kondisi aktual atlet.</div>
+ </section>
+
+ <section class="page" id="praktik">
+  <h2>Praktik latihan</h2><p class="sub">Panduan gerakan tanpa alat. Mulai dengan rentang gerak nyaman dan teknik yang benar.</p>
+  <div class="card"><h3>Squat</h3><div class="exercise"><b>Tujuan:</b> melatih kekuatan fungsional paha dan pinggul.<br><b>Cara:</b> berdiri selebar bahu, dorong pinggul ke belakang, tekuk lutut dengan nyaman, lalu berdiri kembali. Jaga telapak kaki menapak dan punggung netral.<br><b>Dosis awal:</b> 2 set × 8–10 repetisi.</div></div>
+  <div class="card"><h3>Reverse lunge</h3><div class="exercise"><b>Tujuan:</b> kekuatan tungkai dan kontrol keseimbangan.<br><b>Cara:</b> langkahkan satu kaki ke belakang, turunkan tubuh secukupnya, lalu kembali berdiri. Pegang dinding bila perlu untuk keseimbangan.<br><b>Dosis awal:</b> 2 set × 6–8 per kaki.</div></div>
+  <div class="card"><h3>Glute bridge</h3><div class="exercise"><b>Tujuan:</b> penguatan otot pinggul dan bokong.<br><b>Cara:</b> berbaring telentang, lutut ditekuk, telapak kaki menapak. Angkat pinggul perlahan tanpa melengkungkan pinggang berlebihan, lalu turunkan.<br><b>Dosis awal:</b> 2 set × 10–12.</div></div>
+  <div class="card"><h3>Plank</h3><div class="exercise"><b>Tujuan:</b> daya tahan otot inti.<br><b>Cara:</b> topang tubuh dengan lengan bawah dan lutut atau ujung kaki sesuai kemampuan. Jaga badan tetap sejajar dan bernapas normal.<br><b>Dosis awal:</b> 2 set × 15–25 detik.</div></div>
+  <div class="card"><h3>Bird dog</h3><div class="exercise"><b>Tujuan:</b> koordinasi dan stabilitas batang tubuh.<br><b>Cara:</b> posisi merangkak, luruskan lengan kanan dan kaki kiri secara perlahan, kembali, lalu berganti sisi. Hindari memutar pinggul.<br><b>Dosis awal:</b> 2 set × 8 per sisi.</div></div>
+  <div class="card"><h3>Shadow movement</h3><div class="exercise"><b>Tujuan:</b> koordinasi gerak dan kontrol posisi.<br><b>Cara:</b> lakukan pola langkah, perpindahan posisi, dan kombinasi teknik yang sudah dikuasai tanpa lawan. Utamakan keseimbangan, kontrol, dan kualitas gerak; jangan memaksakan kecepatan.<br><b>Dosis awal:</b> 2–3 ronde × 1 menit, jeda 1 menit.</div></div>
+  <div class="note">Latihan teknik serangan, pertahanan, kontak, dan simulasi tanding dilakukan mengikuti arahan pelatih di tempat latihan yang aman. Panduan ini bukan pengganti instruksi langsung pelatih.</div>
+ </section>
+
+ <section class="page" id="catatan">
+  <h2>Catatan latihan</h2><p class="sub">Catat setiap sesi agar statistik dan perkembangan dapat dihitung.</p>
+  <div class="card">
+   <div class="row"><div><label>Tanggal latihan</label><input id="logDate" type="date"></div><div><label>Jenis sesi</label><select id="logType"><option>Fisik</option><option>Teknik</option><option>Fisik + teknik</option><option>Pemulihan aktif</option></select></div></div>
+   <div class="row"><div><label>Durasi (menit)</label><input id="logDuration" type="number" min="1" placeholder="Contoh: 60"></div><div><label>RPE / tingkat usaha (1–10)</label><select id="logRpe"><option value="">Pilih</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div></div>
+   <label>Materi latihan yang dilakukan</label><textarea id="logContent" placeholder="Contoh: jogging ringan, squat, latihan teknik dasar..."></textarea>
+   <div class="row"><div><label>Kondisi sebelum latihan</label><select id="logBefore"><option>Segar</option><option>Normal</option><option>Agak lelah</option><option>Tidak fit</option></select></div><div><label>Kondisi setelah latihan</label><select id="logAfter"><option>Baik</option><option>Normal</option><option>Lelah wajar</option><option>Sangat lelah</option></select></div></div>
+   <label>Catatan / keluhan</label><textarea id="logNote" placeholder="Catatan teknik, pemulihan, atau keluhan yang dirasakan"></textarea>
+   <div class="actions"><button class="primary" onclick="addLog()">Simpan sesi latihan</button></div>
+  </div>
+  <div class="card"><h3>Riwayat sesi latihan</h3><div id="logTable">Belum ada catatan latihan.</div></div>
+ </section>
+
+ <section class="page" id="evaluasi">
+  <h2>Evaluasi fisik dan teknik</h2><p class="sub">Gunakan tes yang aman, konsisten, dan tidak perlu dilakukan sampai kelelahan maksimal. Idealnya dievaluasi bersama pelatih.</p>
+  <div class="card"><h3>Catat evaluasi</h3>
+   <div class="row"><div><label>Tanggal</label><input id="evalDate" type="date"></div><div><label>Jenis evaluasi</label><select id="evalType"><option>Fisik</option><option>Teknik</option><option>Umum</option></select></div></div>
+   <div class="row"><div><label>Daya tahan (skor 1–10)</label><input id="eEndurance" type="number" min="1" max="10"></div><div><label>Kekuatan (skor 1–10)</label><input id="eStrength" type="number" min="1" max="10"></div></div>
+   <div class="row"><div><label>Kelincahan (skor 1–10)</label><input id="eAgility" type="number" min="1" max="10"></div><div><label>Kecepatan / koordinasi (skor 1–10)</label><input id="eSpeed" type="number" min="1" max="10"></div></div>
+   <div class="row"><div><label>Teknik (skor 1–10)</label><input id="eTechnique" type="number" min="1" max="10"></div><div><label>Fokus / mental (skor 1–10)</label><input id="eMental" type="number" min="1" max="10"></div></div>
+   <label>Catatan pelatih / hal yang perlu diperbaiki</label><textarea id="evalNote"></textarea>
+   <div class="actions"><button class="primary" onclick="addEval()">Simpan evaluasi</button></div>
+  </div>
+  <div class="card"><h3>Riwayat evaluasi</h3><div id="evalTable">Belum ada evaluasi.</div></div>
+ </section>
+
+ <section class="page" id="statistik">
+  <h2>Statistik program latihan</h2><p class="sub">Ringkasan otomatis dari data sesi dan evaluasi yang lu simpan.</p>
+  <div class="grid">
+   <div class="metric"><small>TOTAL DURASI</small><strong id="statMinutes">0 mnt</strong></div>
+   <div class="metric"><small>RATA-RATA DURASI</small><strong id="statAvg">0 mnt</strong></div>
+   <div class="metric"><small>SESI FISIK</small><strong id="statPhysical">0</strong></div>
+   <div class="metric"><small>SESI TEKNIK</small><strong id="statTechnique">0</strong></div>
+  </div>
+  <div class="card"><h3>Konsistensi latihan</h3><div id="typeStats"></div></div>
+  <div class="card"><h3>Rata-rata evaluasi terakhir</h3><div id="scoreStats"></div></div>
+ </section>
+
+ <section class="page" id="perkembangan">
+  <h2>Perkembangan kemampuan</h2><p class="sub">Bandingkan catatan evaluasi dari waktu ke waktu. Skor merupakan penilaian pribadi/pelatih, bukan diagnosis medis.</p>
+  <div class="card"><h3>Perbandingan evaluasi</h3><div id="development">Simpan minimal dua evaluasi untuk melihat perbandingan.</div></div>
+  <div class="card"><h3>Riwayat berat badan</h3>
+   <div class="row"><div><label>Tanggal pengukuran</label><input id="weightDate" type="date"></div><div><label>Berat badan (kg)</label><input id="weightValue" type="number" step="0.1" placeholder="kg"></div></div>
+   <div class="actions"><button class="primary" onclick="addWeight()">Simpan pengukuran</button></div>
+   <div id="weightHistory"></div>
+  </div>
+  <div class="card"><h3>Catatan perkembangan teknik</h3><label>Tanggal</label><input id="techDate" type="date"><label>Aspek teknik yang dievaluasi</label><select id="techAspect"><option>Ketepatan teknik</option><option>Timing</option><option>Jarak</option><option>Pertahanan</option><option>Footwork</option><option>Pengambilan keputusan</option><option>Kontrol dan keseimbangan</option></select><label>Catatan perkembangan</label><textarea id="techNote" placeholder="Apa yang sudah membaik dan apa yang perlu diperbaiki?"></textarea><button class="primary" onclick="addTech()">Simpan catatan teknik</button><div id="techHistory"></div>
+  </div>
+ </section>
+
+ <section class="page" id="target">
+  <h2>Target dan prestasi</h2><p class="sub">Tetapkan sasaran proses dan dokumentasikan pengalaman pertandingan.</p>
+  <div class="card"><h3>Target pribadi</h3>
+   <label>Target utama</label><textarea id="goalMain" placeholder="Contoh: tampil bugar dan menerapkan strategi dengan baik"></textarea>
+   <label>Target fisik</label><textarea id="goalPhysical" placeholder="Contoh: menjaga konsistensi latihan dan meningkatkan daya tahan"></textarea>
+   <label>Target teknik</label><textarea id="goalSkill" placeholder="Contoh: memperbaiki timing, jarak, dan pertahanan"></textarea>
+   <label>Target kebiasaan</label><textarea id="goalHabit" placeholder="Contoh: mencatat latihan dan menjaga pemulihan"></textarea>
+   <button class="primary" onclick="saveGoals()">Simpan target</button>
+  </div>
+  <div class="card"><h3>Riwayat pertandingan / prestasi</h3>
+   <div class="row"><div><label>Tanggal</label><input id="awardDate" type="date"></div><div><label>Nama event</label><input id="awardEvent" placeholder="Nama kejuaraan"></div></div>
+   <div class="row"><div><label>Kategori / kelas</label><input id="awardClass" placeholder="Tanding, kelas..."></div><div><label>Hasil</label><input id="awardResult" placeholder="Pengalaman / hasil"></div></div>
+   <label>Catatan pertandingan</label><textarea id="awardNote"></textarea>
+   <button class="primary" onclick="addAward()">Simpan prestasi</button><div id="awardHistory"></div>
+  </div>
+ </section>
+
+ <section class="page" id="data">
+  <h2>Backup dan pengaturan data</h2><p class="sub">Data tersimpan di penyimpanan browser pada perangkat ini. Backup secara berkala agar tidak hilang.</p>
+  <div class="card"><h3>Cadangkan data</h3><p class="sub">Unduh salinan biodata, catatan latihan, evaluasi, target, dan perkembangan dalam format JSON.</p><button class="primary" onclick="backup()">Unduh backup data</button></div>
+  <div class="card"><h3>Pulihkan data</h3><label>Pilih file backup JSON</label><input id="restoreFile" type="file" accept=".json,application/json"><button class="soft" onclick="restore()">Pulihkan backup</button></div>
+  <div class="card"><h3>Hapus data</h3><p class="sub">Menghapus seluruh data dari browser ini. Pastikan sudah mengunduh backup jika masih diperlukan.</p><button class="danger" onclick="clearAll()">Hapus seluruh data</button></div>
+  <div class="note">Privasi: jangan masukkan nomor identitas, alamat sangat rinci, atau informasi pribadi yang tidak diperlukan. Jangan bagikan file backup kepada orang yang tidak dipercaya. Jika membuka website di perangkat/browser lain, data lokal tidak otomatis ikut berpindah.</div>
+ </section>
+ <footer>ATHLETE PERFORMANCE SYSTEM • IPSI KOTA TANGERANG • IPSI BANTEN • PERSINAS ASAD BANTEN<br>Catatan latihan pribadi — gunakan bersama arahan pelatih.</footer>
+</div>
+<script>
+const KEY='athletePerformanceSystem_v1';
+let db={bio:{},logs:[],evals:[],weights:[],tech:[],awards:[],goals:{}};
+const ids=['nama','panggilan','tempatLahir','tanggalLahir','gender','domisili','telepon','email','alamat','cabor','kategori','kelas','perguruan','wilayah','pelatih','pengalaman','event','tinggi','berat','pinggang','ukurTanggal','cedera','kondisi','targetFisik','targetTeknik','catatanBio'];
+function loadDB(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x)db={...db,...x}}catch(e){}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function val(id){return document.getElementById(id).value}
+function set(id,v){if(document.getElementById(id)&&v!==undefined&&v!==null)document.getElementById(id).value=v}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+function saveBio(){ids.forEach(id=>db.bio[id]=val(id));persist();alert('Biodata berhasil disimpan.')}
+function loadBio(){ids.forEach(id=>set(id,db.bio[id]));alert('Data biodata dimuat.')}
+function addLog(){if(!val('logDate')||!val('logDuration'))return alert('Isi tanggal dan durasi latihan.');db.logs.push({date:val('logDate'),type:val('logType'),duration:+val('logDuration'),rpe:+val('logRpe')||0,content:val('logContent'),before:val('logBefore'),after:val('logAfter'),note:val('logNote')});['logDuration','logContent','logNote'].forEach(id=>set(id,''));persist()}
+function addEval(){if(!val('evalDate'))return alert('Isi tanggal evaluasi.');const keys=['eEndurance','eStrength','eAgility','eSpeed','eTechnique','eMental'];let scores={};keys.forEach(k=>scores[k]=Math.min(10,Math.max(0,+val(k)||0)));db.evals.push({date:val('evalDate'),type:val('evalType'),scores,note:val('evalNote')});keys.forEach(k=>set(k,''));set('evalNote','');persist()}
+function addWeight(){if(!val('weightDate')||!val('weightValue'))return alert('Isi tanggal dan berat badan.');db.weights.push({date:val('weightDate'),value:+val('weightValue')});persist()}
+function addTech(){if(!val('techDate')||!val('techNote'))return alert('Isi tanggal dan catatan teknik.');db.tech.push({date:val('techDate'),aspect:val('techAspect'),note:val('techNote')});set('techNote','');persist()}
+function saveGoals(){['goalMain','goalPhysical','goalSkill','goalHabit'].forEach(k=>db.goals[k]=val(k));persist();alert('Target tersimpan.')}
+function addAward(){if(!val('awardEvent'))return alert('Isi nama event.');db.awards.push({date:val('awardDate'),event:val('awardEvent'),cls:val('awardClass'),result:val('awardResult'),note:val('awardNote')});['awardEvent','awardClass','awardResult','awardNote'].forEach(k=>set(k,''));persist()}
+function removeItem(arr,i,label){if(confirm('Hapus '+label+' ini?')){db[arr].splice(i,1);persist()}}
+function tableLogs(){if(!db.logs.length)return 'Belum ada catatan latihan.';return '<div style="overflow:auto"><table><tr><th>Tanggal</th><th>Sesi</th><th>Durasi</th><th>RPE</th><th>Catatan</th><th></th></tr>'+db.logs.slice().reverse().map((x,j)=>`<tr><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td>${x.duration} mnt</td><td>${x.rpe||'-'}</td><td>${esc(x.content)}<br><small>${esc(x.note)}</small></td><td><button class="danger" onclick="removeItem('logs',${db.logs.length-1-j},'catatan')">×</button></td></tr>`).join('')+'</table></div>'}
+function tableEvals(){if(!db.evals.length)return 'Belum ada evaluasi.';return '<div style="overflow:auto"><table><tr><th>Tanggal</th><th>Jenis</th><th>Skor rata-rata</th><th>Catatan</th><th></th></tr>'+db.evals.slice().reverse().map((x,j)=>{let a=Object.values(x.scores),avg=a.reduce((p,c)=>p+c,0)/a.length;return `<tr><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td>${avg.toFixed(1)}/10</td><td>${esc(x.note)}</td><td><button class="danger" onclick="removeItem('evals',${db.evals.length-1-j},'evaluasi')">×</button></td></tr>`}).join('')+'</table></div>'}
+function renderAll(){
+ const b=db.bio||{};document.getElementById('welcome').textContent=b.nama||'Dashboard Atlet';
+ document.getElementById('dashWeight').textContent=(db.weights.length?db.weights[db.weights.length-1].value:(b.berat||'-'))+' kg';
+ document.getElementById('dashSessions').textContent=db.logs.length;
+ let r=db.logs.filter(x=>x.rpe).map(x=>x.rpe);document.getElementById('dashRpe').textContent=r.length?(r.reduce((a,c)=>a+c,0)/r.length).toFixed(1)+'/10':'-';
+ document.getElementById('dashEval').textContent=db.evals.length;
+ document.getElementById('dashBio').innerHTML=`<b>${esc(b.nama||'Nama belum diisi')}</b><br>${esc(b.cabor||'Pencak Silat')} • ${esc(b.kategori||'Tanding')} • ${esc(b.kelas||'Kelas E')}<br>Tinggi: ${esc(b.tinggi||'-')} cm • Berat awal: ${esc(b.berat||'-')} kg`;
+ document.getElementById('progressBar').style.width=Math.min(100,db.logs.length/16*100)+'%';document.getElementById('progressText').textContent=db.logs.length+' sesi latihan tercatat';
+ document.getElementById('logTable').innerHTML=tableLogs();document.getElementById('evalTable').innerHTML=tableEvals();
+ let mins=db.logs.reduce((a,x)=>a+x.duration,0);document.getElementById('statMinutes').textContent=mins+' mnt';document.getElementById('statAvg').textContent=db.logs.length?Math.round(mins/db.logs.length)+' mnt':'0 mnt';
+ document.getElementById('statPhysical').textContent=db.logs.filter(x=>x.type==='Fisik'||x.type==='Fisik + teknik').length;document.getElementById('statTechnique').textContent=db.logs.filter(x=>x.type==='Teknik'||x.type==='Fisik + teknik').length;
+ let types=['Fisik','Teknik','Fisik + teknik','Pemulihan aktif'];document.getElementById('typeStats').innerHTML=types.map(t=>{let n=db.logs.filter(x=>x.type===t).length,p=db.logs.length?n/db.logs.length*100:0;return `<small>${t} (${n})</small><div class="bar"><span style="width:${p}%"></span></div>`}).join('');
+ let last=db.evals[db.evals.length-1];let names={eEndurance:'Daya tahan',eStrength:'Kekuatan',eAgility:'Kelincahan',eSpeed:'Kecepatan/koordinasi',eTechnique:'Teknik',eMental:'Fokus/mental'};
+ document.getElementById('scoreStats').innerHTML=last?Object.keys(names).map(k=>`<small>${names[k]}: ${last.scores[k]}/10</small><div class="bar"><span style="width:${last.scores[k]*10}%"></span></div>`).join(''):'Belum ada data evaluasi.';
+ let dev='Simpan minimal dua evaluasi untuk melihat perbandingan.';if(db.evals.length>=2){let a=db.evals[db.evals.length-2],z=db.evals[db.evals.length-1];dev='<table><tr><th>Aspek</th><th>Sebelumnya</th><th>Terbaru</th><th>Selisih</th></tr>'+Object.keys(names).map(k=>`<tr><td>${names[k]}</td><td>${a.scores[k]}</td><td>${z.scores[k]}</td><td>${(z.scores[k]-a.scores[k])>0?'+':''}${(z.scores[k]-a.scores[k]).toFixed(1)}</td></tr>`).join('')+'</table>'}document.getElementById('development').innerHTML=dev;
+ document.getElementById('weightHistory').innerHTML=db.weights.length?'<table><tr><th>Tanggal</th><th>Berat (kg)</th></tr>'+db.weights.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${x.value}</td></tr>`).join('')+'</table>':'Belum ada pengukuran.';
+ document.getElementById('techHistory').innerHTML=db.tech.length?'<h3>Riwayat teknik</h3>'+db.tech.slice().reverse().map((x,j)=>`<div class="exercise"><b>${esc(x.date)} • ${esc(x.aspect)}</b><br>${esc(x.note)} <button class="danger" onclick="removeItem('tech',${db.tech.length-1-j},'catatan teknik')">Hapus</button></div>`).join(''):'Belum ada catatan teknik.';
+ document.getElementById('awardHistory').innerHTML=db.awards.length?'<h3>Riwayat prestasi</h3>'+db.awards.slice().reverse().map((x,j)=>`<div class="exercise"><b>${esc(x.event)}</b> • ${esc(x.date)}<br>${esc(x.cls)} • ${esc(x.result)}<br>${esc(x.note)} <button class="danger" onclick="removeItem('awards',${db.awards.length-1-j},'prestasi')">Hapus</button></div>`).join(''):'Belum ada prestasi yang dicatat.';
+}
+function backup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-athlete-performance.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(){let f=document.getElementById('restoreFile').files[0];if(!f)return alert('Pilih file backup terlebih dahulu.');let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!confirm('Data saat ini akan diganti dengan isi backup. Lanjutkan?'))return;db={...db,...x};persist();alert('Backup berhasil dipulihkan.')}catch(e){alert('File backup tidak valid.')}};r.readAsText(f)}
+function clearAll(){if(confirm('Yakin ingin menghapus seluruh biodata dan catatan? Tindakan ini tidak dapat dibatalkan.')){localStorage.removeItem(KEY);db={bio:{},logs:[],evals:[],weights:[],tech:[],awards:[],goals:{}};renderAll();alert('Data lokal telah dihapus.')}}
+loadDB();ids.forEach(id=>set(id,db.bio[id]));['goalMain','goalPhysical','goalSkill','goalHabit'].forEach(k=>set(k,db.goals[k]));renderAll();
+const today=new Date().toISOString().slice(0,10);['logDate','evalDate','weightDate','techDate','awardDate'].forEach(id=>set(id,today));set('ukurTanggal',today);
+</script>
+
+<div id="installWrap" style="display:none;position:fixed;right:14px;bottom:14px;z-index:9999">
+ <button id="installAppBtn" class="gold" style="box-shadow:0 4px 16px #0003">＋ Pasang aplikasi</button>
+</div>
+<script>
+let deferredInstallPrompt = null;
+const installWrap = document.getElementById('installWrap');
+const installBtn = document.getElementById('installAppBtn');
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installWrap.style.display = 'block';
+});
+installBtn.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installWrap.style.display = 'none';
+});
+window.addEventListener('appinstalled', () => {
+  installWrap.style.display = 'none';
+});
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.log('Service worker:', err));
+  });
+}
+</script>
+\n</body>
+</html>
